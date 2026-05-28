@@ -1,0 +1,6 @@
+$ docker push us.icr.io/demo/tax-calculator:latest
+The push refers to repository [us.icr.io/demo/tax-calculator]
+3a1b2c3d4e5f: Pushed
+4b5c6d7e8f90: Pushed
+latest: digest: sha256:abcdef1234567890fedcba0987654321 size: 1573
+Pushed image us.icr.io/demo/tax-calculator:latest successfully.

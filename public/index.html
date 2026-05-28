@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tax Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">tax-calculator</p>
+        <h1>Estimate federal tax with a clean, container-ready app.</h1>
+        <p class="lead">
+          Enter income, deductions, and credits to calculate a simple progressive
+          tax estimate right in the browser. This page is static-friendly and
+          ready to ship in an nginx container.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="badge-row">
+          <span>nginx</span>
+          <span>Jasmine</span>
+          <span>Tekton</span>
+        </div>
+        <ul>
+          <li>Browser UI</li>
+          <li>Unit tests</li>
+          <li>Pipeline-ready</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Calculator</h2>
+        <form id="taxForm" class="form">
+          <label>
+            Your Total Income
+            <input id="income" name="income" type="number" min="0" step="0.01" value="75000" required>
+          </label>
+          <label>
+            Filing status
+            <select id="status" name="status">
+              <option value="single">Single</option>
+              <option value="married">Married filing jointly</option>
+              <option value="headOfHousehold">Head of household</option>
+            </select>
+          </label>
+          <label>
+            Deductions
+            <input id="deductions" name="deductions" type="number" min="0" step="0.01" value="13000">
+          </label>
+          <label>
+            Tax credits
+            <input id="credits" name="credits" type="number" min="0" step="0.01" value="500">
+          </label>
+          <button type="submit">Calculate tax</button>
+        </form>
+      </article>
+
+      <article class="card result-card">
+        <h2>Results</h2>
+        <p class="muted">The result updates instantly in the browser.</p>
+        <div id="result" class="result">
+          <div><span>Taxable income</span><strong id="taxableIncome">$0.00</strong></div>
+          <div><span>Tax before credits</span><strong id="taxBeforeCredits">$0.00</strong></div>
+          <div><span>Tax Due</span><strong id="taxOwed">$0.00</strong></div>
+          <div><span>Effective tax rate</span><strong id="effectiveTaxRate">0%</strong></div>
+        </div>
+        <p id="error" class="error" hidden></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="/taxCalculator.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

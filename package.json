@@ -1,0 +1,14 @@
+{
+  "name": "tax-calculator",
+  "version": "1.0.0",
+  "description": "A simple tax calculator app with a browser UI, API, tests, Docker, and Tekton pipeline scaffold.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/taxCalculator.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

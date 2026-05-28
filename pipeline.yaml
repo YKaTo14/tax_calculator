@@ -1,0 +1,36 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: tax-calculator-pipeline
+spec:
+  workspaces:
+    - name: source
+  tasks:
+    - name: npminstall
+      taskRef:
+        name: npm-install
+      workspaces:
+        - name: source
+          workspace: source
+    - name: tests
+      runAfter:
+        - npminstall
+      taskRef:
+        name: jasmine-tests
+      workspaces:
+        - name: source
+          workspace: source
+    - name: build
+      runAfter:
+        - tests
+      taskSpec:
+        workspaces:
+          - name: source
+        steps:
+          - name: build-image
+            image: docker:24-cli
+            workingDir: $(workspaces.source.path)
+            script: |
+              #!/bin/sh
+              set -eu
+              echo "docker build -t tax-calculator ."

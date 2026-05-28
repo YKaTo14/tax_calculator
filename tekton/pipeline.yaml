@@ -1,0 +1,28 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: tax-calculator-pipeline
+spec:
+  params:
+    - name: image-url
+      type: string
+  workspaces:
+    - name: source
+  tasks:
+    - name: run-tests
+      taskRef:
+        name: tax-calculator-run-tests
+      workspaces:
+        - name: source
+          workspace: source
+    - name: build-image
+      runAfter:
+        - run-tests
+      taskRef:
+        name: tax-calculator-build-image
+      params:
+        - name: image-url
+          value: $(params.image-url)
+      workspaces:
+        - name: source
+          workspace: source
